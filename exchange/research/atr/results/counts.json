@@ -1,0 +1,10 @@
+{
+ "ic_tests": 5977,
+ "ic_confirmed": 1976,
+ "event_tests": 1192,
+ "event_confirmed_directional": 14,
+ "event_tests_directional": 1080,
+ "strategy_models": 39092,
+ "backtests": 312736,
+ "param_points": 2149
+}

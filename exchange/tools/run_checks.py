@@ -31,7 +31,7 @@ from pathlib import Path
 EXCHANGE = Path(__file__).resolve().parents[1]
 LOG = EXCHANGE / "docs" / "VERIFICATION_LOG.md"
 RESEARCH_TESTS = ["research/ma_crossover_5m/test_ma.py", "research/ma_crossover_5m/test_kernel.py",
-                  "research/ma_crossover_5m/test_robust.py"]
+                  "research/ma_crossover_5m/test_robust.py", "research/atr/test_atr.py"]
 
 SECRET_PATTERNS = {
     "AWS access key": r"AKIA[0-9A-Z]{16}",
@@ -187,7 +187,7 @@ def main():
         "| Набор тестов | Итог | Тестов | Падений | Ошибок | Пропущено | Время |",
         "|---|---|---|---|---|---|---|",
         test_row("пакет `exchange` (`tests/`)", pkg),
-        test_row("исследование скользящих средних (`test_ma`, `test_kernel`, `test_robust`)", res),
+        test_row("исследования: скользящие средние (`test_ma`, `test_kernel`, `test_robust`) и ATR (`test_atr`)", res),
         "",
         f"* Статический контроль (ruff: синтаксис, неопределённые имена; без фрагментов ячеек ноутбуков): "
         f"{mark(static['ok'])} {static['note']}.",

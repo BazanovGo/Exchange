@@ -50,6 +50,7 @@ python tools/run_checks.py --title "<что сделано>"
 - `exchange/notebooks/00_presentation.ipynb` — презентация всего проекта.
 - `exchange/docs/` — аудит, методология, отчёты по исследованиям, журнал проверок.
 - `exchange/research/` — код и машиночитаемые результаты исследований, журнал сделок.
-- `data/raw/moex_algopack/` — котировки MOEX AlgoPack (NG и BR, 1/5/60 мин), на которых идут все исследования.
+- `data/raw/moex_algopack/` — котировки MOEX AlgoPack (NG и BR, 1/5/60 мин), на которых идут исследования семи семейств и скользящих средних.
+- `exchange/research/atr/` — исследование ATR на 8 фьючерсах; его котировки в git не лежат, их скачивает `fetch_quotes.py`.
 - Исходный прототип на vectorbt удалён из дерева; аудит (`exchange/docs/ARCHITECTURE_AUDIT.md`)
   ссылается на его файлы по коммиту `c8dbde9`. Возвращать его в основную ветку не нужно.
