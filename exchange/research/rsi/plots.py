@@ -137,6 +137,16 @@ def fig_div():
     sup(fig, "Дивергенции: средний ход в сторону сигнала по всем 18 000 определений и 9 горизонтам"); return fig
 
 
+def fig_variants(mech="mom"):
+    """Лучшее плато каждого варианта осциллятора на IS и оно же после."""
+    N = {"sma": "SMA", "ema": "EMA", "wma": "WMA", "hma": "HMA", "kama": "KAMA", "dema": "DEMA", "tema": "TEMA", "rma": "Уайлдер (обычный)"}
+    d = rd("variants.csv"); d = d[d.mech == mech]; fig, ax = plt.subplots(1, 2, figsize=(14, 6.4))
+    for a, tf in zip(ax, ("H1", "H4")):
+        q = d[d.tf == tf].sort_values("plateau_is"); y = np.arange(len(q)); r = q[q.spec == "rma"].iloc[0]; a.hlines(y, q.plateau_is, q.plateau_post, color="#d9d9d9", lw=2, zorder=1); a.scatter(q.plateau_is, y, color=B, s=46, label="IS", zorder=2); a.scatter(q.plateau_post, y, color=O, s=46, label="2025–2026", zorder=2)
+        a.axvline(r.plateau_is, color=B, lw=.9, ls=":"); a.axvline(r.plateau_post, color=O, lw=.9, ls=":"); a.axvline(0, color=MUT, lw=.7); a.set_yticks(y, [N.get(s, s.replace("src:", "цена: ").replace("pct:", "перцентиль ").replace("sm:", "EMA от RSI ").replace("stoch:", "StochRSI ")) for s in q.spec]); a.set(title=tf, xlabel="Шарп лучшего плато"); a.grid(axis="y", visible=False)
+    ax[0].legend(loc="lower left"); sup(fig, f"{MN[mech]}. 23 варианта осциллятора: выбрано на IS → что стало потом"); return fig
+
+
 def fig_ml():
     d = rd("ml_sets.csv"); g = {"up": "рост цены", "cont": "продолжение хода", "vol": "рост волатильности", "trend": "появление тренда"}; S = list(dict.fromkeys(d.set)); tf = [t for t in ("M10", "H1", "D1") if t in set(d.tf)]; fig, ax = plt.subplots(1, len(tf), figsize=(5 * len(tf), 6.4), sharey=True); ax = np.atleast_1d(ax)
     for a, f in zip(ax, tf):

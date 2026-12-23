@@ -13,6 +13,7 @@ import pandas as pd
 
 import exits
 import surf
+import ml
 from osc import RES, WORK, lib, rsi
 
 import strat
@@ -102,7 +103,7 @@ def adaptive(tf, nj):
     знак прогноза, если |прогноз| больше порога, выбранного как квантиль прошлого; удержание 20 баров равными долями."""
     import lightgbm as lgb
     import feats
-    import ml
+
     hz = ml.HZ[tf]; d = {}; S = {"RSI-модель": [k for k in feats.NAME if feats.NAME[k][1] != "контроль"], "цена": [k for k in feats.NAME if feats.NAME[k][1] == "контроль"], "вместе": list(feats.NAME)}
     ml.STEP = {**ml.STEP, tf: 1}; P = ml.panel(tf, lib.CORE); yr = P.t.dt.year.to_numpy(); out = []
     for nm, cols in S.items():

@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "atr"))
+sys.path.insert(1, str(HERE.parent / "atr"))          # вторым: в atr есть одноимённые causal, ml, export
 import lib  # noqa: E402
 from numba import njit  # noqa: E402
 

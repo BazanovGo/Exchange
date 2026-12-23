@@ -90,7 +90,7 @@ def null():
         f = WORK / f"stat_{tf}_rma.npy"
         if not (WORK / f"select_{tf}.parquet").exists():
             continue
-        a = np.load(f); M = [np.load(g) for g in sorted(WORK.glob(f"stat_{tf}_rma_m*.npy")) if np.load(str(g).replace("stat_", "surf_").replace(".npy", ".done.npy")).all()]
+        a = np.load(f); M = [np.load(g) for g in sorted(WORK.glob(f"stat_{tf}_rma_m*.npy")) if (e := g.with_name(g.name.replace("stat_", "surf_").replace(".npy", ".done.npy"))).exists() and np.load(e).all()]
         for nm, ix in (("8 механик", surf.KI), *((k, [MECH.index((m, tuple(x)))]) for k, (m, x) in KEEP.items())):
             for g in range(3):
                 r = float(a[ix][:, :, g, 0, 6].max()); z = [float(b[ix][:, :, g, 0, 6].max()) for b in M]; h = float(a[ix][:, :, g, 0, 5].mean()); hz = [float(b[ix][:, :, g, 0, 5].mean()) for b in M]

@@ -191,9 +191,11 @@ uv run exchange controls               # the framework's own calibration
   single-path nature of the evidence are accounted for. In Russian, generated
   by [`research/ma_crossover_5m/`](research/ma_crossover_5m/README.md); charts
   in `notebooks/03_ma_crossover_5m.ipynb`.
-* [`notebooks/05_rsi_research.ipynb`](notebooks/05_rsi_research.ipynb) — RSI, work in
-  progress: every period 2–250 with every pair of signal levels 1–99. In
-  Russian; code and tables are in [`research/rsi/`](research/rsi/README.md).
+* [`notebooks/05_rsi_research.ipynb`](notebooks/05_rsi_research.ipynb) — RSI:
+  every period 2–250 with every pair of signal levels 1–99, 150 mechanics,
+  four timeframes, sign-flipped null markets. No proven edge beyond ordinary
+  trend following. In Russian; code, catalogue and an offline dashboard are
+  in [`research/rsi/`](research/rsi/README.md).
 * [`notebooks/04_atr_research.ipynb`](notebooks/04_atr_research.ipynb) — ATR,
   volatility and market regimes on eight MOEX futures, 2015–2026: 34 ATR
   derivatives, nine strategy classes (39,092 models), a sign-flipped null
