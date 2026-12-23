@@ -94,7 +94,7 @@ def null():
         for nm, ix in (("8 механик", surf.KI), *((k, [MECH.index((m, tuple(x)))]) for k, (m, x) in KEEP.items())):
             for g in range(3):
                 r = float(a[ix][:, :, g, 0, 6].max()); z = [float(b[ix][:, :, g, 0, 6].max()) for b in M]; h = float(a[ix][:, :, g, 0, 5].mean()); hz = [float(b[ix][:, :, g, 0, 5].mean()) for b in M]
-                out.append(dict(tf=tf, mech=nm, geometry=GEO[g], plateau=r, mirrors=len(z), mirror_mean=np.mean(z) if z else np.nan, mirror_max=max(z, default=np.nan), p=(1 + sum(v >= r for v in z)) / (1 + len(z)), share_pos=h, mirror_share_pos=np.mean(hz) if hz else np.nan))
+                out.append(dict(tf=tf, mech=nm, geometry=GEO[g], plateau=r, mirrors=len(z), mirror_mean=np.mean(z) if z else np.nan, mirror_max=max(z, default=np.nan), p=(1 + sum(v >= r for v in z)) / (1 + len(z)) if z else np.nan, share_pos=h, mirror_share_pos=np.mean(hz) if hz else np.nan))
     d = pd.DataFrame(out); d.to_csv(RES / "null_max.csv", index=False, float_format="%.4g"); print(d.round(3).to_string())
 
 

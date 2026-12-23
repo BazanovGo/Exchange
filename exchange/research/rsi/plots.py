@@ -85,7 +85,7 @@ def fig_null():
         q = d[(d.mech == "8 механик") & (d.geometry == "U > L")].set_index("tf").reindex(tf); p = np.arange(len(tf)); a.bar(p - .19, q[x], .34, color=B, label="рынок"); a.bar(p + .19, q[y], .34, color=NUL, label="зеркальный рынок (среднее)")
         if z:
             a.plot(p + .19, q[z], "_", color=INK, ms=16, label="максимум по зеркалам")
-        a.set_xticks(p, tf); a.set_title(t); a.legend(); a.grid(axis="x", visible=False)
+        a.set_xticks(p, tf); a.set_title(t); a.set_ylim(0, 1.4 * q[x].max()); a.legend(loc="upper left", ncol=3); a.grid(axis="x", visible=False)
     sup(fig, "Полный перебор против рынка без памяти направления"); return fig
 
 
