@@ -18,7 +18,8 @@ def num(x, d=2):
 
 
 pr = pd.read_csv(R / "pairs.csv")
-NS = dict(pp=lambda k, t: num(100 * pr[(pr.kind == k) & (pr.tf == t) & pr.mirror.isna() & (pr.dir == "следование")].pos_post.iloc[0], 0), sy=lambda s, k: " / ".join(num(ca.loc[(t, s), k]) for t in TF), va=lambda k: " / ".join(num(vl.loc[t, k]) for t in TF), gc=lambda t: num(ge[(ge.tf == t) & (ge.geometry == "U > L")]["corr"].mean()),
+dv = pd.read_csv(R / "divergence_summary.csv").query("kind == 'рынок'"); ex = pd.read_csv(R / "exits_summary.csv").set_index(["tf", "entry", "group"])
+NS = dict(dc=int(dv.confirmed.sum()), dn=f"{int(dv.tests.sum()):,}".replace(",", " "), xp=lambda t, e: num(100 * ex.loc[(t, e, "sltp")].pos_is, 0), pp=lambda k, t: num(100 * pr[(pr.kind == k) & (pr.tf == t) & pr.mirror.isna() & (pr.dir == "следование")].pos_post.iloc[0], 0), sy=lambda s, k: " / ".join(num(ca.loc[(t, s), k]) for t in TF), va=lambda k: " / ".join(num(vl.loc[t, k]) for t in TF), gc=lambda t: num(ge[(ge.tf == t) & (ge.geometry == "U > L")]["corr"].mean()),
           ed=num(pd.read_csv(R / "pca.csv").eff_dim.mean(), 0), zf=int(cs[cs.kind == "зеркало"].confirmed.sum()), rb=num(pd.read_csv(R / "scale.csv").query("tf == 'M1'").round_bp.mean(), 1))
 cells = []
 for kind, body in re.findall(r"^%% (md|code)\n(.*?)(?=^%% |\Z)", (HERE / "notebook_src.md").read_text(), re.S | re.M):
