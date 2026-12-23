@@ -30,7 +30,7 @@ from pathlib import Path
 
 EXCHANGE = Path(__file__).resolve().parents[1]
 LOG = EXCHANGE / "docs" / "VERIFICATION_LOG.md"
-RESEARCH_TESTS = ["research/ma_crossover_5m/test_ma.py", "research/ma_crossover_5m/test_kernel.py",
+RESEARCH_TESTS = ["research/rsi/test_rsi.py", "research/ma_crossover_5m/test_ma.py", "research/ma_crossover_5m/test_kernel.py",
                   "research/ma_crossover_5m/test_robust.py", "research/atr/test_atr.py"]
 
 SECRET_PATTERNS = {
@@ -187,7 +187,7 @@ def main():
         "| Набор тестов | Итог | Тестов | Падений | Ошибок | Пропущено | Время |",
         "|---|---|---|---|---|---|---|",
         test_row("пакет `exchange` (`tests/`)", pkg),
-        test_row("исследования: скользящие средние (`test_ma`, `test_kernel`, `test_robust`) и ATR (`test_atr`)", res),
+        test_row("исследования: скользящие средние (`test_ma`, `test_kernel`, `test_robust`), ATR (`test_atr`) и RSI (`test_rsi`)", res),
         "",
         f"* Статический контроль (ruff: синтаксис, неопределённые имена; без фрагментов ячеек ноутбуков): "
         f"{mark(static['ok'])} {static['note']}.",
