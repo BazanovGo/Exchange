@@ -1,0 +1,35 @@
+"""Сборка notebooks/05_rsi_research.ipynb из notebook_src.md. Числа в тексте — выражения {{…}}, вычисляемые по results/."""
+import re
+import sys
+
+import nbformat
+import pandas as pd
+from nbclient import NotebookClient
+
+import causal  # noqa: F401  (каталог rsi раньше atr)
+from osc import RES as R
+
+HERE = R.parent; OUT = HERE.parents[1] / "notebooks" / "05_rsi_research.ipynb"; TF = ("M15", "H1", "H4")
+ca = pd.read_csv(R / "candidates.csv").set_index(["tf", "system"]); vl = pd.read_csv(R / "validation.csv").set_index("tf"); ge = pd.read_csv(R / "geometry.csv"); cs = pd.read_csv(R / "cross_summary.csv")
+
+
+def num(x, d=2):
+    return f"{x:.{d}f}".replace("-", "−").replace(".", ",")
+
+
+pr = pd.read_csv(R / "pairs.csv")
+NS = dict(pp=lambda k, t: num(100 * pr[(pr.kind == k) & (pr.tf == t) & pr.mirror.isna() & (pr.dir == "следование")].pos_post.iloc[0], 0), sy=lambda s, k: " / ".join(num(ca.loc[(t, s), k]) for t in TF), va=lambda k: " / ".join(num(vl.loc[t, k]) for t in TF), gc=lambda t: num(ge[(ge.tf == t) & (ge.geometry == "U > L")]["corr"].mean()),
+          ed=num(pd.read_csv(R / "pca.csv").eff_dim.mean(), 0), zf=int(cs[cs.kind == "зеркало"].confirmed.sum()), rb=num(pd.read_csv(R / "scale.csv").query("tf == 'M1'").round_bp.mean(), 1))
+cells = []
+for kind, body in re.findall(r"^%% (md|code)\n(.*?)(?=^%% |\Z)", (HERE / "notebook_src.md").read_text(), re.S | re.M):
+    if kind == "md":
+        cells.append(nbformat.v4.new_markdown_cell(re.sub(r"\{\{(.+?)\}\}", lambda m: str(eval(m[1], NS)), body.strip())))
+    else:
+        cells.append(nbformat.v4.new_code_cell(body.strip()))
+nb = nbformat.v4.new_notebook(cells=cells, metadata={"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}})
+NotebookClient(nb, timeout=900, kernel_name="python3", resources={"metadata": {"path": str(OUT.parent)}}).execute()
+for i, c in enumerate(nb.cells):                    # дата выполнения и случайные id меняют файл без смысла
+    c.metadata.pop("execution", None); c["id"] = f"c{i}"
+OUT.write_text(nbformat.writes(nb)); print(OUT, round(OUT.stat().st_size / 1e6, 2), "МБ, ячеек", len(nb.cells), "картинок", sum("image/png" in o.get("data", {}) for c in nb.cells for o in c.get("outputs", [])))
+if "--text" in sys.argv:
+    print("\n\n".join(c.source for c in nb.cells if c.cell_type == "markdown"))
