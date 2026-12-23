@@ -36,7 +36,7 @@ def instruments():
     rows = []
     for tf in ("M5", "M15", "H1", "H4"):
         f = WORK / f"inst_{tf}_rma.npy"
-        if not f.exists() or not np.load(WORK / f"surf_{tf}_rma.done.npy").all():
+        if not (d := WORK / f"surf_{tf}_rma.done.npy").exists() or not np.load(d).all():
             continue
         A = np.load(f, mmap_mode="r"); k6 = [lib.INST.index(t) for t in lib.CORE]
         for j, k in enumerate(surf.KEEP):
