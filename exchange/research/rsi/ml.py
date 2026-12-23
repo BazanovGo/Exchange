@@ -67,9 +67,20 @@ def main(tf, nj, r=None):
         print(tf, goal, flush=True); pd.DataFrame(rows).to_csv(WORK / f"ml_{tf}{'' if r is None else f'_m{r}'}.csv", index=False)
 
 
+def shap(tf, nj):
+    """TreeSHAP (точный, встроенный в LightGBM): средний |вклад| каждого признака всей RSI-модели на 2025–2026, доли по группам."""
+    d = panel(tf, lib.CORE); tr, te = (d.per == 0).to_numpy(), (d.per > 0).to_numpy(); cols = [c for c in feats.NAME if c in d and d[c].notna().any()]; X = d[cols].astype(np.float32); rows = []
+    for goal in ("up", "vol"):
+        m = lgb.LGBMClassifier(**LGB, n_jobs=nj).fit(X[tr], d[goal][tr].astype(int)); v = np.abs(m.predict_proba(X[te], pred_contrib=True)[:, :-1]).mean(0)
+        rows += [dict(tf=tf, goal=goal, feature=c, name=feats.NAME[c][0], group=feats.NAME[c][1], share=x) for c, x in zip(cols, v / v.sum())]
+    return pd.DataFrame(rows)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "collect":
         x = pd.concat(pd.read_csv(WORK / f"ml_{t}.csv") for t in ("M10", "H1", "D1")); x.to_csv(RES / "ml_sets.csv", index=False, float_format="%.5g"); print(x.pivot_table(index=["tf", "set"], columns=["goal", "win"], values="auc", sort=False).round(3).to_string())
+    elif sys.argv[1] == "shap":
+        x = pd.concat(shap(t, int(os.environ.get("NPROC", 2))) for t in ("M10", "H1", "D1")); x.to_csv(RES / "shap.csv", index=False, float_format="%.4g"); print(x.pivot_table(index="group", columns=["goal", "tf"], values="share", aggfunc="sum").round(3).to_string()); print(x.sort_values("share", ascending=False).groupby(["goal", "tf"]).head(6).to_string())
     else:
         for t in sys.argv[1].split(","):
             main(t, int(os.environ.get("NPROC", 2)))

@@ -20,7 +20,8 @@ def num(x, d=2):
 pr = pd.read_csv(R / "pairs.csv")
 dv = pd.read_csv(R / "divergence_summary.csv").query("kind == 'рынок'"); ex = pd.read_csv(R / "exits_summary.csv").set_index(["tf", "entry", "group"])
 nl = pd.read_csv(R / "null_max.csv").query("mech == '8 механик' and geometry == 'U > L'").set_index("tf")
-NS = dict(sx=lambda t, s, k: num(ca.loc[(t, s), k], 0 if k == "sides" else 2), nu=lambda t, k: num(nl.loc[t, k]), dc=int(dv.confirmed.sum()), dn=f"{int(dv.tests.sum()):,}".replace(",", " "), xp=lambda t, e: num(100 * ex.loc[(t, e, "sltp")].pos_is, 0), pp=lambda k, t: num(100 * pr[(pr.kind == k) & (pr.tf == t) & pr.mirror.isna() & (pr.dir == "следование")].pos_post.iloc[0], 0), sy=lambda s, k: " / ".join(num(ca.loc[(t, s), k]) for t in TF), va=lambda k: " / ".join(num(vl.loc[t, k]) for t in TF), gc=lambda t: num(ge[(ge.tf == t) & (ge.geometry == "U > L")]["corr"].mean()),
+ml = pd.read_csv(R / "ml_sets.csv").set_index(["tf", "goal", "set", "win"]).auc
+NS = dict(au=lambda t, g, s: num((ml[t, g, s, "oos"] + ml[t, g, s, "ctrl"]) / 2, 3), sx=lambda t, s, k: num(ca.loc[(t, s), k], 0 if k == "sides" else 2), nu=lambda t, k: num(nl.loc[t, k]), dc=int(dv.confirmed.sum()), dn=f"{int(dv.tests.sum()):,}".replace(",", " "), xp=lambda t, e: num(100 * ex.loc[(t, e, "sltp")].pos_is, 0), pp=lambda k, t: num(100 * pr[(pr.kind == k) & (pr.tf == t) & pr.mirror.isna() & (pr.dir == "следование")].pos_post.iloc[0], 0), sy=lambda s, k: " / ".join(num(ca.loc[(t, s), k]) for t in TF), va=lambda k: " / ".join(num(vl.loc[t, k]) for t in TF), gc=lambda t: num(ge[(ge.tf == t) & (ge.geometry == "U > L")]["corr"].mean()),
           ed=num(pd.read_csv(R / "pca.csv").eff_dim.mean(), 0), zf=int(cs[cs.kind == "зеркало"].confirmed.sum()), rb=num(pd.read_csv(R / "scale.csv").query("tf == 'M1'").round_bp.mean(), 1))
 cells = []
 for kind, body in re.findall(r"^%% (md|code)\n(.*?)(?=^%% |\Z)", (HERE / "notebook_src.md").read_text(), re.S | re.M):
