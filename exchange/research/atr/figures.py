@@ -402,3 +402,32 @@ def fig_validation():
     for a in ax[1:]:
         lo, hi = -3, 3; a.plot([lo, hi], [lo, hi], color=NUL, ls="--", lw=1); a.axhline(0, color=NUL, lw=.8); a.axvline(0, color=NUL, lw=.8); a.set_xlim(-1.6, 2.4); a.set_ylim(-3, 2.6)
     ax[1].legend(); ax[1].set_title("Отобранные на IS модели"); ax[1].set_xlabel("Шарп IS"); ax[1].set_ylabel("средний Шарп OOS и CTRL"); ax[2].set_title("Walk-forward"); ax[2].set_xlabel("Шарп до 2025"); ax[2].set_ylabel("Шарп 2025–2026"); sup(fig, "Переобучение: вероятность PBO и усадка результата вне выборки (точка — класс)"); return fig
+
+
+# ---------------------------------------------------------------- дополнения (extra.py)
+def fig_value():
+    v = rd("value.csv"); fig, ax = plt.subplots(2, 4, figsize=(14, 6.2), sharex=True, sharey="row"); x = np.arange(1, 11)
+    for j, tf in enumerate(TF4):
+        for i, c in enumerate("ms"):
+            for k, p, col, l in (("рынок", 0, B, "IS"), ("рынок", 1, O, "2025–2026"), ("зеркало", 0, NUL, "зеркало")):
+                z = v[(v.tf == tf) & (v.h == 20) & (v.kind == k) & (v.period == p)].set_index("d")[c]; ax[i, j].plot(x, z * (100 if c == "m" else 1), color=col, marker="o", ms=4, lw=1.3 if k == "зеркало" else 2, label=l)
+            ax[i, j].axhline(0, color=INK, lw=.7)
+        ax[0, j].set_title(f"{tf}, через 20 баров"); ax[1, j].set_xlabel("дециль перцентиля ATR")
+    ax[0, 0].set_ylabel("размер хода к среднему, %"); ax[1, 0].set_ylabel("ход со знаком, ATR·√h"); ax[0, 0].legend(); sup(fig, "Что происходит после каждого уровня ATR. Сверху — насколько далеко, снизу — в какую сторону"); return fig
+
+
+def fig_contrib():
+    s = rd("contrib_series.parquet"); x = pd.PeriodIndex(s.index, freq="M").to_timestamp(); fig, ax = plt.subplots(1, 2, figsize=(14, 4.4))
+    for a, tf in zip(ax, ("H1", "H4")):
+        for k, c in (("пробой 50 без ATR", NUL), ("+ трейлинг 5 ATR", B), ("+ трейлинг и размер", Y), ("+ трейлинг и сжатие", T), ("возврат от 3 ATR", O)):
+            a.plot(x, s[f"{tf}|{k}"].cumsum() * 100, color=c, label=k)
+        a.axvspan(lib.OOS, x[-1], color="#f3f3f3", zorder=0); a.axhline(0, color=MUT, lw=.7); a.set_title(tf); a.set_ylabel("накопленный результат, % капитала")
+    ax[0].legend(loc="lower left"); sup(fig, "Один и тот же пробой без ATR и с ATR, после издержек. Серый фон — вне выборки"); return fig
+
+
+def fig_3d():
+    s = rd("strategy_surfaces.csv"); s = s[s.side == "LS"]; fig = plt.figure(figsize=(14, 4.6))
+    for i, (tf, sf, r, n) in enumerate((("H4", "don×k", "don", "канал"), ("H1", "don×k", "don", "канал"), ("H4", "atr×k", "atrp", "период ATR"), ("H1", "atr×k", "atrp", "период ATR"))):
+        z = s[(s.tf == tf) & (s.surface == sf)].pivot(index=r, columns="k", values="sr_is"); a = fig.add_subplot(1, 4, i + 1, projection="3d"); u, w = np.meshgrid(np.arange(z.shape[1]), np.arange(z.shape[0]))
+        a.plot_surface(u, w, z.to_numpy(), cmap=DIV, vmin=-1.6, vmax=1.6, lw=0); a.set_xticks(range(0, z.shape[1], 3), [f"{q:g}" for q in z.columns[::3]]); a.set_yticks(range(0, z.shape[0], 2), z.index[::2]); a.set(title=f"{tf}: {n} × трейлинг", xlabel="трейлинг, ATR", ylabel=n, zlim=(-1.6, 1.6)); a.view_init(26, -125)
+    sup(fig, "Поверхность Шарпа IS: важен множитель трейлинга, а период ATR почти не важен"); return fig

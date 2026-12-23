@@ -15,16 +15,18 @@
 
 IS — до 2025 года, OOS — 2025, CTRL — 2026 до 15 декабря. **2025 и 2026 годы уже использованы исследованиями скользящих средних и ATR**, поэтому «подтверждено» значит «повторилось», а не окончательное доказательство.
 %% code
+import os
 import sys
-from pathlib import Path
-
-ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "research" / "rsi").exists())
-sys.path.insert(0, str(ROOT / "research" / "rsi"))
 import warnings
+from pathlib import Path
 
 import pandas as pd
 from IPython.display import display
 
+PLACES = [Path(os.getenv("EXCHANGE_ROOT", ".")), Path.cwd(), *Path.cwd().parents]
+ROOT = next(p for p in PLACES if (p / "research" / "rsi").exists())
+sys.path.insert(0, str(ROOT / "research" / "rsi"))
+%% code
 import plots as F
 
 warnings.simplefilter("ignore")
@@ -73,7 +75,7 @@ F.fig_value();
 
 Цвет — t-статистика хода после пересечения на IS. Подтверждённым считается эффект, который прошёл поправку Бенджамини–Йекутиели, одинаков по знаку хотя бы у 5 инструментов из 6 и повторился и в 2025, и в 2026 году. На зеркальном рынке ложных срабатываний {{zf}}.
 %% code
-F.fig_cross();
+F.fig_cross()
 display(F.rd("cross_summary.csv").query("kind == 'рынок'")[["tf", "side", "tests", "sig_is", "confirmed", "conf_rev"]].rename(columns={"tests": "проверок", "sig_is": "значимо на IS", "confirmed": "подтверждено", "conf_rev": "из них разворот"}))
 %% md
 **Сколько это в деньгах.** `bp_worst` — ход в худшем из двух проверочных лет, `round_bp` — издержки сделки туда и обратно. На M1 типичный ход — доли базисного пункта против {{rb}} б.п. издержек. Эффект настоящий, но самостоятельно торговать его нельзя.
@@ -263,7 +265,7 @@ display(a.round(3).rename(columns={"model": "признаки", "rule": "пра�
 
 Не выполнено: фьючерсы на акции (нет в источнике); варианты RSI, выходы и пары на M5, варианты на M15 (время счёта); карта U × L отдельно для каждого режима; совместный перебор уровней, стопов и удержания (больше 10¹² систем); методы PELT; вероятность достижения цели раньше стопа.
 
-Карты для разных периодов и механик можно листать в дашборде: скачайте `research/rsi/results/dashboard.html` и откройте в браузере, интернет не нужен.
+Карты для разных периодов и механик можно листать в дашборде: скачайте `research/rsi/results/dashboard.html` из репозитория Exchange и откройте в браузере, интернет не нужен.
 
 Покрытие по каждому эксперименту:
 %% code
@@ -278,4 +280,4 @@ display(F.rd("coverage.csv")[["experiment", "theoretical", "tested", "coverage_p
 5. Разворот на M1 и M10 может уточнить момент уже решённой сделки, но не оправдывает отдельную. Сама такая польза не проверялась.
 6. Прибыльность следования по RSI — это прибыльность тренда. Доказанного преимущества именно RSI пока нет.
 
-Протокол и отступления от него — `research/rsi/PROTOCOL.md`; код и таблицы — `research/rsi/`.
+Протокол и отступления от него — `research/rsi/PROTOCOL.md`; код и таблицы — `research/rsi/` в репозитории Exchange.

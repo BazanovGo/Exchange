@@ -1,4 +1,6 @@
 """Сборка notebooks/04_atr_research.ipynb из notebook_src.md. Числа в тексте — выражения {{…}}, вычисляемые по results/."""
+import base64
+import io
 import json
 import re
 import sys
@@ -7,6 +9,7 @@ import nbformat
 import numpy as np
 import pandas as pd
 from nbclient import NotebookClient
+from PIL import Image
 
 import lib
 
@@ -41,6 +44,22 @@ NS = dict(icv=lambda *k: tri([ic.loc[k][f"ic_{w}"] for w in WN]), cav=lambda *k:
           bay=lambda tf: num(ba[ba.tf == tf].post.mean(), 3), dsr=num(pd.read_csv(R / "strategies_selected.csv").dsr_neff.max()), evv=lambda t, f: tri([ev[(ev.test == t) & (ev.feature == f)].iloc[0][f"b_{w}"] * 100 for w in WN], 1),
           m10=tri([core(mm[(mm.feature == "atr_z100") & (mm.q == .8) & (mm.h == 10) & (mm.win == w)]).gross_bp.mean() for w in WN], 1))
 
+ct = pd.read_csv(R / "contrib.csv").set_index(["tf", "system"]); mt = pd.read_csv(R / "metrics.csv").set_index(["tf", "system", "win"]); SY = dict(no="пробой 50 без ATR", tr="+ трейлинг 5 ATR", sz="+ трейлинг и размер", sq="+ трейлинг и сжатие", mr="возврат от 3 ATR", top="лучшее плато IS")
+TF = ("M5", "M15", "H1", "H4"); eq = pd.read_csv(R / "equivalence.csv").set_index(["measure", "tf"]).r2; vl = pd.read_csv(R / "value.csv").query("kind == 'рынок' and h == 20").set_index(["tf", "period", "d"]); E1 = en[(en.side == "LS") & (en.cost == "base")].set_index(["tf", "cls"])
+NS |= dict(sy=lambda s, k, d=2: " / ".join(num(ct.loc[(t, SY[s]), k], d) for t in TF), sx=lambda t, s, k, d=2: num(ct.loc[(t, SY[s]), k], d), mx=lambda t, s, w, k, d=2: num(mt.loc[(t, SY[s], w), k], d), ex=lambda t, c, k, d=2: num(E1.loc[(t, c), k], d), va=lambda k: " / ".join(num(json.loads((R / "strategy_meta.json").read_text())[t][k]) for t in TF),
+           eqv=lambda m, t: num(100 * eq[m, t], 0), vlm=lambda t, d, p=0: num(100 * vl.loc[(t, p, d)].m, 0, "+"))
+
+
+def pack(png):
+    """Палитра вместо RGB. Если в base64 случайно сложились буквы, похожие на ключ (AKIA…), — другое число цветов: проверка секретов остаётся строгой."""
+    im = Image.open(io.BytesIO(base64.b64decode(png))).convert("RGB")
+    for k in range(256, 200, -1):
+        f = io.BytesIO(); im.quantize(k, dither=Image.Dither.NONE).save(f, "PNG", optimize=True); t = base64.b64encode(f.getvalue()).decode()
+        if "AKIA" not in t:
+            return t
+    raise ValueError("не удалось закодировать график")
+
+
 cells = []
 for kind, body in re.findall(r"^%% (md|code)\n(.*?)(?=^%% |\Z)", (lib.HERE / "notebook_src.md").read_text(), re.S | re.M):
     if kind == "md":
@@ -49,8 +68,12 @@ for kind, body in re.findall(r"^%% (md|code)\n(.*?)(?=^%% |\Z)", (lib.HERE / "no
         cells.append(nbformat.v4.new_code_cell(body.strip()))
 nb = nbformat.v4.new_notebook(cells=cells, metadata={"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}})
 NotebookClient(nb, timeout=900, kernel_name="python3", resources={"metadata": {"path": str(OUT.parent)}}).execute()
-for c in nb.cells:                                  # дата выполнения ячеек меняет файл без смысла
-    c.metadata.pop("execution", None)
-OUT.write_text(nbformat.writes(nb)); print(OUT, round(OUT.stat().st_size / 1e6, 2), "МБ, ячеек", len(nb.cells), "МБ;", "ошибок", sum(o.get("output_type") == "error" for c in nb.cells for o in c.get("outputs", [])))
+for i, c in enumerate(nb.cells):                    # дата выполнения и случайные id меняют файл без смысла
+    c.metadata.pop("execution", None); c["id"] = f"c{i}"
+for c in nb.cells:                                  # 256 цветов на график: файл втрое легче, GitHub открывает его целиком
+    for o in c.get("outputs", []):
+        if "image/png" in o.get("data", {}):
+            o["data"]["image/png"] = pack(o["data"]["image/png"])
+OUT.write_text(nbformat.writes(nb)); print(OUT, round(OUT.stat().st_size / 1e6, 2), "МБ, ячеек", len(nb.cells), "картинок", sum("image/png" in o.get("data", {}) for c in nb.cells for o in c.get("outputs", [])), "ошибок", sum(o.get("output_type") == "error" for c in nb.cells for o in c.get("outputs", [])))
 if "--text" in sys.argv:
     print("\n\n".join(c.source for c in nb.cells if c.cell_type == "markdown"))

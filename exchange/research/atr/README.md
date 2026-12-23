@@ -27,7 +27,7 @@ ipykernel jinja2 pytest`. Котировки и промежуточные фа�
 | 7 | `python params.py D1,H1,M10 all` | карты параметров |
 | 8 | `python strat.py H4,H1,M15,M5` → `strat_analyze.py H4` (`H1`, `M15`, `M5`, `nulls`) | сетка стратегий, WFA, CPCV, PBO, SPA, DSR, абляция |
 | 9 | `python robust_final.py`; `adaptive.py`; `dist.py`; `m10_momentum.py` | ансамбли, адаптивная модель, распределения, экономика |
-| 10 | `python export.py` → `catalog.py` → `dashboard.py` → `build_notebook.py` | итоговые таблицы, каталог, дашборд, ноутбук |
+| 10 | `python export.py` → `extra.py` → `catalog.py` → `dashboard.py` → `build_notebook.py` | итоговые таблицы, пробой с ATR и без него, сделочные метрики, покрытие, каталог, дашборд, ноутбук |
 
 Проверки: `pytest test_atr.py` — причинность признаков и сигналов, формулы ATR, сохранение TR на зеркале, сверка торгового ядра с
 независимой реализацией, причинность ролла, наклон `causal.py` против МНК.
