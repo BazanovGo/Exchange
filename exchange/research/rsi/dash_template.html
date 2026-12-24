@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RSI: проводник по результатам</title>
+<style>
+:root{--ink:#191919;--mut:#666;--line:#e2e2e2;--bg:#fff;--soft:#f6f6f6;--acc:#257de0}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:22px 24px 10px;max-width:1280px;margin:auto}h1{font-size:23px;margin:0 0 4px}p{margin:4px 0;color:var(--mut);max-width:920px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}nav div{max-width:1280px;margin:auto;padding:0 20px;display:flex;gap:4px;overflow-x:auto}
+nav button{border:0;background:none;padding:12px 10px;font:inherit;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc);font-weight:600}
+main{max-width:1280px;margin:auto;padding:14px 24px 50px}section{display:none}section.on{display:block}.f{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;align-items:end}.f label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px;min-width:0}
+select{font:inherit;padding:6px 8px;border:1px solid #cfcfcf;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}input[type=range]{width:min(420px,80vw)}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}.p{min-width:0;height:460px}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style></head><body>
+<header><h1>RSI: проводник по результатам</h1><p>Портфель BR, NG, GOLD, Si, MXI, UCNY; 2015–2026. IS — до 2025 года, проверка — 2025–2026. Все Шарпы после издержек 1 тик + 1 б.п. на сторону, если не сказано иное.</p></header>
+<nav><div id="nav" role="tablist"></div></nav><main id="main"></main>
+<script>/*PLOTLY*/</script>
+<script>
+const X=/*DATA*/null;
+const DIV=[[0,'#9c1f20'],[.17,'#ec4647'],[.34,'#f6b3b3'],[.5,'#ededed'],[.66,'#a9cdf6'],[.83,'#257de0'],[1,'#0e3d7e']];
+const un=s=>{s=s.replace(/\n/g,"");const u=new Uint8Array(s.length/2);for(let i=0;i<u.length;i++)u[i]=parseInt(s.substr(2*i,2),16);return new Int8Array(u.buffer)};
+for(const o of [X.M,X.P,X.C])for(const k in o)o[k]=un(o[k]);
+const $=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a)k=='on'?e.addEventListener('input',a.on):e.setAttribute(k,a[k]);e.append(...c);return e};
+const L=(t,x)=>({title:{text:t,font:{size:14,color:'#191919'},x:0,xanchor:'left'},font:{family:'system-ui,sans-serif',color:'#666',size:12},margin:{l:58,r:10,t:44,b:48},paper_bgcolor:'#fff',plot_bgcolor:'#fff',legend:{orientation:'h',y:-.2},...x}),AX=(t,x)=>({title:{text:t,font:{size:12}},gridcolor:'#ececec',zerolinecolor:'#a3a3a3',...x}),CF={responsive:true,displaylogo:false,modeBarButtonsToRemove:['lasso2d','select2d']};
+const tabs=[],O=(a,n)=>a.map(v=>[v,n?n(v):v]);
+function tab(name,note,filters,np,draw){const s=$('section',{role:'tabpanel'}),st={},f=$('div',{class:'f'});s.append($('p',{},note));
+ for(const [k,l,o,d] of filters){let e;if(o=='range'){const t=$('span',{},'');e=$('input',{type:'range',min:0,max:X.NS.length-1,value:X.NS.indexOf(d),on(){st[k]=+e.value;t.textContent=l+': '+X.NS[st[k]];draw(st,P,s)}});st[k]=+e.value;t.textContent=l+': '+d;f.append($('label',{},t,e));continue}
+  e=$('select',{on(){st[k]=e.value;draw(st,P,s)}});for(const [v,t] of o)e.append($('option',{value:v},t));e.value=d??o[0][0];st[k]=e.value;f.append($('label',{},l,e))}
+ if(filters.length)s.append(f);const g=$('div',{class:'g'}),P=[...Array(np)].map(()=>{const e=$('div',{class:'p'});g.append(e);return e});if(np)s.append(g);document.getElementById('main').append(s);
+ const b=$('button',{role:'tab','aria-selected':'false'},name);b.onclick=()=>{tabs.forEach(t=>{t.b.setAttribute('aria-selected',t.b===b);t.s.classList.toggle('on',t.b===b)});draw(st,P,s)};document.getElementById('nav').append(b);tabs.push({b,s})}
+const diag={type:'line',x0:0,y0:0,x1:100,y1:100,line:{color:'#191919',width:1,dash:'dot'}};
+const heat=(el,z,x,y,t,xt,yt,m,h,sh)=>Plotly.react(el,[{type:'heatmap',z,x,y,colorscale:DIV,zmin:-m,zmax:m,hovertemplate:h,colorbar:{thickness:10,len:.8}}],L(t,{xaxis:AX(xt),yaxis:AX(yt),shapes:sh}),CF);
+const lv=X.LV,nl=lv.length,TF=O(X.TF),ME=O(Object.keys(X.MN),k=>X.MN[k]);
+const map=(tf,w,m,i)=>{const a=X.M[tf+w],o=(m*X.NS.length+i)*nl*nl;return lv.map((_,l)=>lv.map((_,u)=>a[o+u*nl+l]/25))};
+tab('Карты U × L','Каждая клетка — отдельная торговая система. Пунктир — U = L, кружок — классические 70/30. Передвигайте период и смотрите, где знак сохраняется вне выборки.',[['t','Таймфрейм',TF,X.TF.includes('H1')?'H1':X.TF[0]],['m','Механика',ME],['n','Период RSI','range',14]],2,(s,P)=>{const m=Object.keys(X.MN).indexOf(s.m),c={type:'circle',x0:68,x1:72,y0:28,y1:32,line:{color:'#191919',width:2}};
+ [['i','IS'],['p','2025–2026']].forEach(([w,t],k)=>heat(P[k],map(s.t,w,m,s.n),lv,lv,`${s.t}, RSI(${X.NS[s.n]}): ${t}`,'уровень U','уровень L',1.5,'U %{x}, L %{y}: Шарп %{z:.2f}<extra></extra>',[diag,c]))});
+tab('Период','Шарп по всем периодам для выбранных линий.',[['t','Таймфрейм',TF,X.TF.includes('H1')?'H1':X.TF[0]],['m','Механика',ME],['u','U',O(lv.map(String)),'69'],['l','L',O(lv.map(String)),'29']],1,(s,P)=>{const m=Object.keys(X.MN).indexOf(s.m),u=lv.indexOf(+s.u),l=lv.indexOf(+s.l),g=w=>X.NS.map((_,i)=>X.M[s.t+w][((m*X.NS.length+i)*nl+u)*nl+l]/25);
+ Plotly.react(P[0],[['i','IS','#257de0'],['p','2025–2026','#f47230']].map(([w,t,c])=>({x:X.NS,y:g(w),name:t,mode:'lines+markers',line:{color:c,width:2},marker:{size:7}})),L(`U = ${s.u}, L = ${s.l}`,{xaxis:AX('период RSI',{type:'log',tickvals:[2,5,14,30,70,150,250]}),yaxis:AX('Шарп')}),CF)});
+tab('Пары периодов','Long, когда первый ряд выше второго, иначе Short. Шаг показа — 5 периодов.',[['k','Пара',Object.entries(X.PK)],['t','Таймфрейм',O(X.PT),'H4']],2,(s,P)=>{const k=X.PN.length;[['is','IS'],['post','2025–2026']].forEach(([w,t],j)=>{const a=X.P[`${s.k}_${s.t}_${w}`];if(!a){Plotly.react(P[j],[],L('Для этого таймфрейма не считалось',{}),CF);return}heat(P[j],X.PN.map((_,y)=>X.PN.map((_,x)=>a[x*k+y]/25)),X.PN,X.PN,t,'период i','период j',1.5,'i %{x}, j %{y}: Шарп %{z:.2f}<extra></extra>',[])})});
+tab('Пересечения','t среднего хода после пересечения уровня, IS. Синий — цена потом выше обычного, красный — ниже.',[['t','Таймфрейм',O(['M1','M10','H1','D1']),'H1'],['h','Через баров',O([1,5,10,20,50]),'10']],2,(s,P)=>{const N=X.CN[s.t],hs=[1,5,10,20,50],a=X.C[s.t];['вверх','вниз'].forEach((t,d)=>heat(P[d],N.map((_,i)=>[...Array(99).keys()].map(k=>a[((i*99+k)*2+d)*5+hs.indexOf(+s.h)]/10)),[...Array(99).keys()].map(k=>k+1),N.map(String),`Пересечение ${t}`,'уровень RSI','период RSI',6,'RSI(%{y}), уровень %{x}: t = %{z:.1f}<extra></extra>',[]))});
+const mk=(R,H)=>$('div',{class:'w'},$('table',{},$('tr',{},...H.map(h=>$('th',{},h[1]))),...R.map(r=>$('tr',{},...H.map(h=>$('td',typeof r[h[0]]=='number'?{class:'n'}:{},r[h[0]]==null?'':typeof r[h[0]]=='number'?String(+r[h[0]].toFixed(2)):String(r[h[0]])))))));
+tab('Системы','Фиксированные системы против пробоя канала и EMA. «t альфы» — есть ли результат сверх семи обычных трендовых систем.',[['t','Таймфрейм',TF,X.TF.includes('H4')?'H4':X.TF[0]]],0,(s,P,sec)=>{sec.querySelector('.w')?.remove();sec.append(mk(X.CA.filter(r=>r.tf==s.t),[['group','Группа'],['system','Система'],['gross_is','Шарп IS до издержек'],['sr_is','IS'],['sr_oos','2025'],['sr_ctrl','2026'],['stress_post','двойные издержки, 2025–26'],['corr_ctl','корреляция с трендом'],['alpha_t_is','t альфы IS'],['alpha_t_post','t альфы 2025–26'],['sides','сторон в год']]))});
+tab('Каталог','Подтверждённые закономерности и опровергнутые гипотезы.',[],0,(s,P,sec)=>{if(sec.dataset.ok)return;sec.dataset.ok=1;const H=['закономерность','таймфрейм','эффект','вне выборки','уровень','применение','ограничения'].map(h=>[h,h]);sec.append($('h3',{},'Закономерности'),mk(X.CAT,H),$('h3',{},'Опровергнуто или не подтверждено'),mk(X.REJ,[['гипотеза','Гипотеза'],['результат','Результат'],['вывод','Вывод']]))});
+tabs[0].b.click();
+</script></body></html>

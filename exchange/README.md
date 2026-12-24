@@ -6,7 +6,8 @@ commodities.
 **All research in this repository runs on Moscow Exchange futures quotes
 obtained through MOEX AlgoPack** — natural gas (NG) and Brent (BR), 1-, 5- and
 60-minute candles over their full history (NG from 2020-02, BR from 2011-12,
-both to 2026-10).
+both to 2026-10). The ATR study uses eight contracts from an AlgoPack release
+kept outside this repository.
 
 > **The objective is not to find strategies that backtest well. The objective
 > is to find effects that survive attempts to falsify them.**
@@ -190,6 +191,19 @@ uv run exchange controls               # the framework's own calibration
   single-path nature of the evidence are accounted for. In Russian, generated
   by [`research/ma_crossover_5m/`](research/ma_crossover_5m/README.md); charts
   in `notebooks/03_ma_crossover_5m.ipynb`.
+* [`notebooks/05_rsi_research.ipynb`](notebooks/05_rsi_research.ipynb) — RSI:
+  every period 2–250 with every pair of signal levels 1–99, 150 mechanics,
+  four timeframes, sign-flipped null markets. No proven edge beyond ordinary
+  trend following. In Russian; code, catalogue and an offline dashboard are
+  in [`research/rsi/`](research/rsi/README.md).
+* [`notebooks/04_atr_research.ipynb`](notebooks/04_atr_research.ipynb) — ATR,
+  volatility and market regimes on eight MOEX futures, 2015–2026: 34 ATR
+  derivatives, nine strategy classes (39,092 models), a sign-flipped null
+  market, OOS 2025 and a 2026 control. ATR forecasts the size of moves, not
+  their direction; no tradable edge attributable to ATR. In Russian; code,
+  catalogue and an offline interactive dashboard are in
+  [`research/atr/`](research/atr/README.md). Its quotes are not in this
+  repository: `fetch_quotes.py` downloads them.
 * [`docs/figures/investor/`](docs/figures/investor/README.md) — one
   presentation dashboard per strategy (the seven families and the
   moving-average crossover on NG and BR): what was optimised, the map of the
