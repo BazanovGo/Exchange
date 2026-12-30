@@ -191,6 +191,12 @@ uv run exchange controls               # the framework's own calibration
   single-path nature of the evidence are accounted for. In Russian, generated
   by [`research/ma_crossover_5m/`](research/ma_crossover_5m/README.md); charts
   in `notebooks/03_ma_crossover_5m.ipynb`.
+* [`notebooks/06_ma_trend_research.ipynb`](notebooks/06_ma_trend_research.ipynb) —
+  moving averages as a trend-following system: 151,524 fast/slow pairs, nine
+  average types, M5 to D1, filters, exits, sign-flipped null markets. An
+  equal-weight EMA set with a dead band on H1 + H4 + D1 stays profitable after
+  costs, but earns in rare large trends. In Russian; code and a ready signal
+  module are in [`research/ma/`](research/ma/README.md).
 * [`notebooks/05_rsi_research.ipynb`](notebooks/05_rsi_research.ipynb) — RSI:
   every period 2–250 with every pair of signal levels 1–99, 150 mechanics,
   four timeframes, sign-flipped null markets. No proven edge beyond ordinary
