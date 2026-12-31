@@ -243,3 +243,16 @@ def fig_system(start="2025-01"):
     for i, t in enumerate(I):
         z = q[q.inst == t][start:]; a = fig.add_subplot(G[2 * (i // 2), i % 2]); e = fig.add_subplot(G[2 * (i // 2) + 1, i % 2], sharex=a); a.pcolormesh(z.index, [0, 1], z.pos.to_numpy()[None, :-1], cmap=DIV, vmin=-1.3, vmax=1.3, transform=a.get_xaxis_transform(), alpha=.55, shading="flat", rasterized=True); a.plot(z.index, z.c, color=INK, lw=1.2); a.grid(False); a.tick_params(labelbottom=False); a.margins(x=0); a.set_ylim(z.c.min() * .96, z.c.max() * 1.04); s = 100 * z.net.cumsum(); a.set_title(f"{t}: {_signed(s.iloc[-1])}%"); e.fill_between(z.index, 0, z.pos, color=NUL, alpha=.6, lw=0, step="post"); e.set_ylim(-1.05, 1.05); e.set_yticks([-1, 0, 1], ["Short", "0", "Long"]); e.axhline(0, color=INK, lw=.7)
     sup(fig, "Вся система, 2025–2026: фон и нижняя полоса — позиция (красный — Short, синий — Long); в заголовке — результат рынка"); return fig
+
+
+def fig_all_deals(t):
+    """Все сделки EMA 20/80 на H4 на одном рынке: по полосе на два года, номера — как в списке сделок."""
+    d = deals(); d = d[d.inst == t].reset_index(drop=True); q = rd("deals_lines.parquet"); q = q[q.inst == t]; Y0 = [y for y in range(2015, 2027, 2) if len(q[str(y):str(y + 1)]) > 50]; fig, ax = plt.subplots(len(Y0), 1, figsize=(15, 3.7 * len(Y0)), squeeze=False)
+    for a, y in zip(ax[:, 0], Y0):
+        w = q[str(y):str(y + 1)]; A, Z = pd.Timestamp(f"{y}-01-01"), pd.Timestamp(f"{y + 2}-01-01"); _lines(a, w); lo, hi = a.get_ylim(); h = hi - lo; a.set_ylim(lo - .1 * h, hi + .1 * h); a.set_xlim(A, Z)
+        for r in d[(d.t1 >= A) & (d.t0 < Z)].itertuples():
+            c = AF.G if r.net_pct > 0 else AF.RED; a.plot([r.t0, r.t1], [r.p0, r.p1], color=c, lw=1.8, ls="--", zorder=4)
+            if r.t0 >= A:
+                up = r.side > 0; a.plot(r.t0, r.p0, "^" if up else "v", color=c, ms=8, mec="white", zorder=5); a.annotate(str(r.Index + 1), (r.t0, r.p0), xytext=(0, -9 if up else 9), textcoords="offset points", ha="center", va="top" if up else "bottom", fontsize=8.5, fontweight="bold", color=INK, bbox=dict(fc="white", ec="none", alpha=.75, pad=.4), zorder=6)
+        a.set_title("–".join(dict.fromkeys(str(k) for k in (w.index[0].year, w.index[-1].year)))); a.set_ylabel("цена, склейка")
+    a = ax[0, 0]; a.plot([], [], "^", color=MUT, ms=8, label="вход в Long"); a.plot([], [], "v", color=MUT, ms=8, label="вход в Short"); a.plot([], [], "--", color=AF.G, label="в плюсе"); a.plot([], [], "--", color=AF.RED, label="в минусе"); a.legend(loc="best", ncol=4, fontsize=8.5); sup(fig, f"{t}: все {len(d)} сделок EMA 20 / 80 на H4, прибыльных {(d.net_pct > 0).sum()}"); return fig

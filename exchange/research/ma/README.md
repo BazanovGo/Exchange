@@ -20,6 +20,6 @@
 | 4 | `python ma_trends.py`, `python ma_events.py` | захват движений, ход после сигнала | 2 мин |
 | 5 | `python ma_select.py M5` (и остальные ТФ), затем `collect` и `mirrors` | отбор по IS, PBO, SPA, DSR, walk-forward | 3 мин |
 | 6 | `python ma_final.py systems`, `mirror`, `trades` | итоговые системы, сравнение с удачей, сделки | 6 мин |
-| 7 | `python ma_example.py`, `python ma_deals.py`, `python ma_catalog.py`, `python build_notebook.py` | пример, сделки для графиков, каталог, ноутбук | 1 мин |
+| 7 | `python ma_example.py`, `python ma_deals.py`, `python ma_journal.py <папка>` (журнал сделок с графиками), `python ma_catalog.py`, `python build_notebook.py` | пример, сделки для графиков, каталог, ноутбук | 1 мин |
 
 Тесты: `pytest test_ma_trend.py`.

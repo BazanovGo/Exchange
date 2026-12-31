@@ -19,7 +19,7 @@ def main():
     d["in_sigma"] = d.net / d.inst.map(SG)
     d[["inst", "t0", "t1", "side", "p0", "p1", "bars", "net_pct", "in_sigma", "mfe", "mae", "open"]].to_csv(RES / "deals_ema20_80_H4.csv", index=False, float_format="%.6g")
     g = d[d.t0 >= lib.OOS].groupby("inst").in_sigma.sum(); pick = [g.idxmax(), g.idxmin()]
-    pd.concat([Q[t]["2024-10":].astype("float32").assign(inst=t, role=r) for t, r in zip(pick, ("лучший", "худший"))]).to_parquet(RES / "deals_lines.parquet")
+    role = dict(zip(pick, ("лучший", "худший"))); pd.concat([Q[t].astype("float32").assign(inst=t, role=role.get(t, "")) for t in Q]).to_parquet(RES / "deals_lines.parquet")
     R = []
     for t in lib.CORE:                                  # вся система по дням: сигнал и чистый результат
         P, N = [], []
