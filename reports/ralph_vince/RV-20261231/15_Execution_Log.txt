@@ -1,0 +1,70 @@
+Журнал выполнения RV-20261231. Время UTC, 31 декабря 2026 года.
+
+ПОЛНЫЙ ПОВТОРНЫЙ ЗАПУСК В ОТДЕЛЬНОЙ ПАПКЕ, 4 ядра (run_all.sh)
+== 06:24:08 vince_core
+== 06:26:21 vince_check
+== 06:26:23 vince_controls
+== 06:37:57 vince_stats
+== 06:38:48 vince_deps
+== 06:39:43 vince_f
+== 06:40:01 vince_mc
+== 06:55:38 vince_capital
+== 06:56:28 vince_stress
+== 06:56:46 vince_robust
+== 06:57:43 vince_regimes
+== 06:57:51 vince_portfolio
+== 06:58:02 vince_profiles
+== 07:10:57 vince_cautious
+== 07:11:12 vince_book
+== 07:11:14 vince_cli
+== 07:11:54 vince_figures
+== 07:12:23 vince_report
+
+ЧТО НАШЁЛ ПОВТОРНЫЙ ЗАПУСК
+1. vince_stats.py падал: таблицы с вложенными свойствами не объединялись. Исправлено, числа не изменились.
+2. Сверка EMA с журналом считалась вне скриптов. Перенесена в vince_check.py, результат тот же.
+3. Профили, параметрический метод: серия убыточных дней читалась за границей массива. Исправлено, профили
+   пересчитаны. Изменился один столбец таблицы 29 (loss_days_p95). В тексте отчёта он не использован.
+4. Сравнение с первым запуском: 46 таблиц, допуск 1e-6. Кроме пункта 3 отличается только время команд
+   в таблице 00_cli_commands.
+
+ШТАТНЫЕ КОМАНДЫ ALFANADZOR (код возврата)
+0  alfanadzor --help
+0  alfanadzor doctor --json
+2  alfanadzor controls --quick
+1  alfanadzor controls --points
+0  alfanadzor falsify --list
+0  alfanadzor points --config configs/demo.yaml --json
+2  alfanadzor backtest --config configs/demo.yaml
+2  alfanadzor analyze --config configs/demo.yaml --patterns
+2  alfanadzor patterns --config configs/demo.yaml --lags 5
+2  alfanadzor deep --config configs/demo.yaml
+2  alfanadzor falsify --config configs/demo.yaml
+2  alfanadzor notebook --config configs/demo.yaml
+2  alfanadzor optimize --config configs/demo.yaml --oos-from 2024-01-01
+0  alfanadzor patterns --ledger <work>/ledger_SAR_H4.csv --seed 20261216 --draws 2000 --lags 5
+0  alfanadzor patterns --ledger <work>/ledger_SMA_H4.csv --seed 20261216 --draws 2000 --lags 5
+0  alfanadzor patterns --ledger <work>/ledger_EMA_H4.csv --seed 20261216 --draws 2000 --lags 5
+0  alfanadzor patterns --ledger <work>/ledger_BB_H4.csv --seed 20261216 --draws 2000 --lags 5
+0  alfanadzor patterns --ledger <work>/ledger_BB_H1.csv --seed 20261216 --draws 2000 --lags 5
+0  alfanadzor patterns --ledger <work>/ledger_DON_H1.csv --seed 20261216 --draws 2000 --lags 5
+Коды 1 и 2 — невыполненные проверки, их причины в разделе 4 отчёта. Полный вывод — raw_results/cli/.
+
+ПРОВЕРКА ГОТОВЫХ ФАЙЛОВ (vince_verify.py)
+OK   Все файлы на месте 
+OK   Журнал сделок = статистика 18287 сделок ядра
+OK   Profit Factor портфеля 1.1734
+OK   Шарп и просадка из файла капитала 1.048, 0.1324
+OK   Сумма вкладов шести систем = портфель 
+OK   Веса портфелей читаются 
+OK   Monte Carlo читается 310590 строк
+OK   PDF: кириллица и 30 разделов 41 стр.
+OK   PDF: 35 графиков 
+OK   Числа в обоих PDF те же, что в таблицах 1,05, 13,2%
+OK   Ноутбук выполнен без ошибок 112 ячеек
+OK   xlsx открывается 35 листов
+OK   22 вопроса, матрица без пустых причин 
+OK   35 графиков с пояснениями 
+OK   HTML 1280px: графики рисуются, ошибок и прокрутки вбок нет 35, вбок 0px []
+OK   HTML 390px: графики рисуются, ошибок и прокрутки вбок нет 35, вбок 0px []
+16 из 16

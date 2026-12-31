@@ -1,0 +1,44 @@
+# Протокол записан до запуска расчётов исследования RV-20261231.
+run_id: RV-20261231
+seed: 20261216
+data:
+  release: quotes-2026-12-15          # MOEX AlgoPack, минутные свечи, AlfaNadzor Releases
+  end: 2026-12-15
+  core: [BR, NG, GOLD, Si, MXI, UCNY]
+  transfer: [TTF, COFFEE]             # истории до 2025 года нет: только перенос
+periods:
+  is: "до 2025-01-01"                 # все решения по управлению капиталом принимаются здесь
+  oos: "2025"                         # проверка решений
+  final: "2026 по 15.12"              # открывается один раз, после фиксации решений
+  warning: >-
+    2024-2026 годы уже просмотрены прежними исследованиями тех же стратегий.
+    Нетронутой выборки в архиве нет. "final" нетронут только для решений о размере позиции.
+systems:                              # правила заморожены, взяты из репозиториев без изменений
+  SAR_H4: {rule: "Parabolic SAR 0,01/0,1 по тренду SMA(200), трейлинг 3 ATR(14)", tf: H4, params: {step: 0.01, maximum: 0.1, trend: 200, stop: 3.0}, source: PSAR}
+  SMA_H4: {rule: "Цена выше/ниже SMA(200), всегда в рынке", tf: H4, params: {window: 200}, source: PSAR}
+  EMA_H4: {rule: "EMA 20/80 с мёртвой зоной 0,5 ATR(14)*sqrt(80/14)", tf: H4, params: {fast: 20, slow: 80, band: 0.5}, source: MA}
+  BB_H4: {rule: "Пробой SMA(100)+-2 ст. откл., выход через 10 баров или стоп 2 ATR(14)", tf: H4, params: {period: 100, mult: 2.0, hold: 10, stop: 2.0}, source: "BB Cloud"}
+  BB_H1: {rule: "то же на H1", tf: H1, params: {period: 100, mult: 2.0, hold: 10, stop: 2.0}, source: "BB Cloud"}
+  DON_H1: {rule: "Пробой канала 20 баров, выход после 3 баров падения ADX(14) или при обратном пробое", tf: H1, params: {window: 20, adx: 14, fading: 3}, source: REGIMES}
+missing_systems:
+  dRH6Mx1: "В репозитории только упоминание в README. Правил, параметров и сделок нет."
+unit:
+  R: "3 ATR(14) на баре сигнала. Единица риска одна для всех систем"
+costs:                                # на одну сторону сделки
+  A: "как в исходном исследовании: SAR, SMA, BB - 1 шаг цены; EMA - 1 шаг + 1 б.п.; DON - 0"
+  B: "1 шаг цены, без комиссии"
+  C: "1 шаг цены + комиссия-сценарий; основной вариант отчёта"
+  D: "C x 2"
+  E: "C x 3"
+  fee_bp: {BR: 1.82, NG: 1.82, GOLD: 1.82, TTF: 1.82, COFFEE: 1.82, Si: 0.96, UCNY: 0.96, MXI: 1.16}
+  fee_note: "Сценарий, а не подтверждённый тариф: биржевой сбор по классу контракта + 0,5 б.п. брокера"
+contracts:                            # сценарий: ISS из среды недоступен
+  lot: {BR: 10, NG: 100, GOLD: 1, Si: 1, MXI: 10, UCNY: 1000, TTF: 100, COFFEE: 100}
+  currency: {BR: USD, NG: USD, GOLD: USD, Si: RUB, MXI: RUB, UCNY: CNY, TTF: EUR, COFFEE: USD}
+  usd_rub: "цена фьючерса Si / 1000"
+  cny_rub: "Si / 1000 / цена UCNY; до 2023 года не нужен"
+  margin_share: {BR: 0.20, NG: 0.30, GOLD: 0.15, Si: 0.12, MXI: 0.18, UCNY: 0.10, TTF: 0.30, COFFEE: 0.25}
+  margin_note: "Условная доля стоимости контракта. Историческое ГО недоступно"
+monte_carlo: {paths: 100000, block_days: 20, block_trades: 10, trade_horizons: [100, 250, 500, 1000, 2000], year_horizons: [1, 3, 5, 10], ruin: 0.5}
+profiles: {conservative: [0.15, 0.05], balanced: [0.25, 0.05], aggressive: [0.40, 0.05]}
+sequence_rules_tested: "все правила пропуска и размера перечислены в scripts/vince_deps.py до просмотра OOS"

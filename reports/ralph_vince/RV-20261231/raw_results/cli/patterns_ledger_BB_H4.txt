@@ -1,0 +1,399 @@
+{
+  "sample": "user_supplied",
+  "by_contract": false,
+  "side": null,
+  "exploratory": true,
+  "seed": 20261216,
+  "draws": 2000,
+  "alpha": 0.05,
+  "lags": 5,
+  "positions": 892,
+  "tested": 54,
+  "discoveries": 0,
+  "instruments": [
+    {
+      "ticker": "BR",
+      "n": 204,
+      "tests": {
+        "vince_pearson_lag1": {
+          "value": -0.061053573057216454,
+          "p": 0.38630684657671166,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "runs": {
+          "value": 99.0,
+          "p": 0.6056971514242878,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "spearman_lag1": {
+          "value": -0.012073140288785785,
+          "p": 0.8710644677661169,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "absolute_pnl_lag1": {
+          "value": -0.0005462310543922936,
+          "p": 0.9945027486256871,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "longest_loss_streak": {
+          "value": 7.0,
+          "p": 0.6326836581709145,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag2": {
+          "value": 0.027494727108414944,
+          "p": 0.7061469265367316,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag3": {
+          "value": 0.06549679138381442,
+          "p": 0.3468265867066467,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag4": {
+          "value": -0.05822581608663904,
+          "p": 0.40929535232383807,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag5": {
+          "value": -0.025280425809990095,
+          "p": 0.7061469265367316,
+          "p_holm": 1.0,
+          "discovery": false
+        }
+      },
+      "wins": 99,
+      "losses_including_zero": 105,
+      "vince_z": -0.4793403952860548,
+      "expected_runs": 102.91176470588235
+    },
+    {
+      "ticker": "GOLD",
+      "n": 198,
+      "tests": {
+        "vince_pearson_lag1": {
+          "value": 0.07222494276557571,
+          "p": 0.30634682658670664,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "runs": {
+          "value": 96.0,
+          "p": 0.6051974012993503,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "spearman_lag1": {
+          "value": 0.020253071931860777,
+          "p": 0.7831084457771115,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "absolute_pnl_lag1": {
+          "value": -0.07258054633591915,
+          "p": 0.30834582708645675,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "longest_loss_streak": {
+          "value": 8.0,
+          "p": 0.43728135932033985,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag2": {
+          "value": -0.1081431753400167,
+          "p": 0.13043478260869565,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag3": {
+          "value": -0.004840406880046359,
+          "p": 0.9445277361319341,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag4": {
+          "value": -0.042336381021220636,
+          "p": 0.5472263868065967,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag5": {
+          "value": 0.002834204325127698,
+          "p": 0.9695152423788106,
+          "p_holm": 1.0,
+          "discovery": false
+        }
+      },
+      "wins": 93,
+      "losses_including_zero": 105,
+      "vince_z": -0.44857513693562745,
+      "expected_runs": 99.63636363636364
+    },
+    {
+      "ticker": "MXI",
+      "n": 199,
+      "tests": {
+        "vince_pearson_lag1": {
+          "value": 0.04889618332144798,
+          "p": 0.5022488755622189,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "runs": {
+          "value": 105.0,
+          "p": 0.5372313843078461,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "spearman_lag1": {
+          "value": 0.000974028018681771,
+          "p": 0.9920039980009995,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "absolute_pnl_lag1": {
+          "value": -0.014404633844550601,
+          "p": 0.8415792103948025,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "longest_loss_streak": {
+          "value": 5.0,
+          "p": 0.9770114942528736,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag2": {
+          "value": -0.07556823688909743,
+          "p": 0.2888555722138931,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag3": {
+          "value": 0.004953138276616343,
+          "p": 0.9425287356321839,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag4": {
+          "value": -0.06398866784972777,
+          "p": 0.3613193403298351,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag5": {
+          "value": -0.0398889499532291,
+          "p": 0.5797101449275363,
+          "p_holm": 1.0,
+          "discovery": false
+        }
+      },
+      "wins": 102,
+      "losses_including_zero": 97,
+      "vince_z": 0.7200631167960597,
+      "expected_runs": 100.43718592964824
+    },
+    {
+      "ticker": "NG",
+      "n": 71,
+      "tests": {
+        "vince_pearson_lag1": {
+          "value": 0.012689156993961932,
+          "p": 0.9075462268865567,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "runs": {
+          "value": 34.0,
+          "p": 0.7236381809095452,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "spearman_lag1": {
+          "value": 0.008433119386699849,
+          "p": 0.9490254872563718,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "absolute_pnl_lag1": {
+          "value": -0.16277014434965267,
+          "p": 0.18590704647676162,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "longest_loss_streak": {
+          "value": 5.0,
+          "p": 0.4527736131934033,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag2": {
+          "value": -0.1491695524701348,
+          "p": 0.23438280859570215,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag3": {
+          "value": -0.14706111755710538,
+          "p": 0.2223888055972014,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag4": {
+          "value": -0.07437390156654483,
+          "p": 0.5517241379310345,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag5": {
+          "value": 0.018447736455259798,
+          "p": 0.8825587206396801,
+          "p_holm": 1.0,
+          "discovery": false
+        }
+      },
+      "wins": 40,
+      "losses_including_zero": 31,
+      "vince_z": -0.3474328043750127,
+      "expected_runs": 35.929577464788736
+    },
+    {
+      "ticker": "Si",
+      "n": 178,
+      "tests": {
+        "vince_pearson_lag1": {
+          "value": -0.05419193723342689,
+          "p": 0.4432783608195902,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "runs": {
+          "value": 91.0,
+          "p": 0.5897051474262869,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "spearman_lag1": {
+          "value": -0.06045791497920513,
+          "p": 0.4107946026986507,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "absolute_pnl_lag1": {
+          "value": -0.03576482053755682,
+          "p": 0.5862068965517241,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "longest_loss_streak": {
+          "value": 6.0,
+          "p": 0.367816091954023,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag2": {
+          "value": -0.09139951151415332,
+          "p": 0.1924037981009495,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag3": {
+          "value": 0.13400491973579184,
+          "p": 0.063968015992004,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag4": {
+          "value": 0.05528310469894632,
+          "p": 0.4337831084457771,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag5": {
+          "value": 0.003895340532091725,
+          "p": 0.9555222388805598,
+          "p_holm": 1.0,
+          "discovery": false
+        }
+      },
+      "wins": 105,
+      "losses_including_zero": 73,
+      "vince_z": 0.6800142796901071,
+      "expected_runs": 87.12359550561797
+    },
+    {
+      "ticker": "UCNY",
+      "n": 42,
+      "tests": {
+        "vince_pearson_lag1": {
+          "value": 0.21253687298184093,
+          "p": 0.1794102948525737,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "runs": {
+          "value": 19.0,
+          "p": 0.7321339330334833,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "spearman_lag1": {
+          "value": 0.11590037821305268,
+          "p": 0.47726136931534235,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "absolute_pnl_lag1": {
+          "value": 0.1589651931245822,
+          "p": 0.312343828085957,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "longest_loss_streak": {
+          "value": 6.0,
+          "p": 0.7126436781609196,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag2": {
+          "value": -0.15573599481373127,
+          "p": 0.30634682658670664,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag3": {
+          "value": -0.0018895140501845459,
+          "p": 0.992503748125937,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag4": {
+          "value": -0.06887731594189533,
+          "p": 0.6836581709145427,
+          "p_holm": 1.0,
+          "discovery": false
+        },
+        "pearson_lag5": {
+          "value": -0.17424969227142886,
+          "p": 0.2868565717141429,
+          "p_holm": 1.0,
+          "discovery": false
+        }
+      },
+      "wins": 15,
+      "losses_including_zero": 27,
+      "vince_z": -0.26790619039479446,
+      "expected_runs": 20.285714285714285
+    }
+  ]
+}

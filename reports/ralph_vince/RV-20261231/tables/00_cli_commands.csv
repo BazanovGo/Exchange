@@ -1,0 +1,20 @@
+name,command,returncode,seconds,last_line
+help,alfanadzor --help,0,1.8,"  -h, --help            show this help message and exit"
+doctor,alfanadzor doctor --json,0,1.4,"{""exit_code"": 0, ""ok"": true, ""result"": {""version"": ""0.1.0"", ""python"": ""3.13.18"", ""key_present"": false, ""release"": ""quotes-2026-12-15"", ""local_archives"": [""BR"", ""BR_demo"", ""COFFEE"", ""GOLD"", ""MXI"", ""NG"", ""Si"", ""TTF"", ""UCNY""], ""dependencies"": {""vectorbt"": true, ""exchange"": true, ""jupyterlab"": true, ""ip"
+controls_quick,alfanadzor controls --quick,2,2.9,"Нет data/forts-index.json. Ряды data/group1/session_diagnostic не подтверждают границы сессий, одновременность роллов и исторические MINSTEP, STEPPRICE, LOTVOLUME. Полные controls не выполнены."
+controls_points,alfanadzor controls --points,1,8.6,Проверки в пунктах до издержек 0/24. Проскальзывание отдельно в тиках. data/group1/session_diagnostic/point_controls
+falsify_list,alfanadzor falsify --list,0,3.2,roll_methodology
+points_demo,alfanadzor points --config configs/demo.yaml --json,0,37.6,[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+backtest_demo,alfanadzor backtest --config configs/demo.yaml,2,6.1,"Проверьте параметры YAML — instruments, grid, cash, thresholds, permutations"
+analyze_demo,alfanadzor analyze --config configs/demo.yaml --patterns,2,3.6,"Проверьте параметры YAML — instruments, grid, cash, thresholds, permutations"
+patterns_demo,alfanadzor patterns --config configs/demo.yaml --lags 5,2,3.2,"Проверьте параметры YAML — instruments, grid, cash, thresholds, permutations"
+deep_demo,alfanadzor deep --config configs/demo.yaml,2,5.0,"Проверьте параметры YAML — instruments, grid, cash, thresholds, permutations"
+falsify_demo,alfanadzor falsify --config configs/demo.yaml,2,3.9,"Проверьте параметры YAML — instruments, grid, cash, thresholds, permutations"
+notebook_demo,alfanadzor notebook --config configs/demo.yaml,2,4.9,"Проверьте параметры YAML — instruments, grid, cash, thresholds, permutations"
+optimize_demo,alfanadzor optimize --config configs/demo.yaml --oos-from 2024-01-01,2,3.4,"Проверьте параметры YAML — instruments, grid, cash, thresholds, permutations"
+patterns_ledger_SAR_H4,alfanadzor patterns --ledger <work>/ledger_SAR_H4.csv --seed 20261216 --draws 2000 --lags 5,0,8.7,}
+patterns_ledger_SMA_H4,alfanadzor patterns --ledger <work>/ledger_SMA_H4.csv --seed 20261216 --draws 2000 --lags 5,0,8.1,}
+patterns_ledger_EMA_H4,alfanadzor patterns --ledger <work>/ledger_EMA_H4.csv --seed 20261216 --draws 2000 --lags 5,0,8.6,}
+patterns_ledger_BB_H4,alfanadzor patterns --ledger <work>/ledger_BB_H4.csv --seed 20261216 --draws 2000 --lags 5,0,8.3,}
+patterns_ledger_BB_H1,alfanadzor patterns --ledger <work>/ledger_BB_H1.csv --seed 20261216 --draws 2000 --lags 5,0,11.7,}
+patterns_ledger_DON_H1,alfanadzor patterns --ledger <work>/ledger_DON_H1.csv --seed 20261216 --draws 2000 --lags 5,0,11.0,}

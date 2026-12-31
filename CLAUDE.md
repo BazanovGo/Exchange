@@ -54,5 +54,6 @@ python tools/run_checks.py --title "<что сделано>"
 - `exchange/research/atr/` — исследование ATR на 8 фьючерсах; его котировки в git не лежат, их скачивает `fetch_quotes.py`.
 - `exchange/research/rsi/` — исследование RSI на тех же котировках, что и ATR.
 - `exchange/research/ma/` — скользящие средние как система следования за трендом, на тех же котировках.
+- `reports/ralph_vince/` — управление капиталом по Винсу на системах AlfaNadzor; полный перезапуск — `scripts/run_all.sh`.
 - Исходный прототип на vectorbt удалён из дерева; аудит (`exchange/docs/ARCHITECTURE_AUDIT.md`)
   ссылается на его файлы по коммиту `c8dbde9`. Возвращать его в основную ветку не нужно.
