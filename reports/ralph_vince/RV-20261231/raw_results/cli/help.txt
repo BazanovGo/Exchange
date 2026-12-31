@@ -1,0 +1,19 @@
+usage: fw [-h]
+          {doctor,setup,mcp,points,explore,deep,fetch,analyze,patterns,falsify,backtest,optimize,verdict,notebook,controls} ...
+
+Проверка торговых гипотез на VectorBT
+
+positional arguments:
+  {doctor,setup,mcp,points,explore,deep,fetch,analyze,patterns,falsify,backtest,optimize,verdict,notebook,controls}
+    doctor              Local readiness without network requests
+    mcp                 Local stdio server
+    explore             Локальный разбор контрольных сделок AlgoPack в Jupyter
+    deep                Расширенная диагностика IS и портфелей
+    fetch               Загрузка в неизменяемый кэш
+    analyze             Walk-Forward, CPCV, PBO, Monte Carlo и режимы внутри
+                        IS
+    patterns            Поиск зависимостей между сделками
+    falsify             Вызвать Falsification Engine из Exchange Research OS
+
+options:
+  -h, --help            show this help message and exit

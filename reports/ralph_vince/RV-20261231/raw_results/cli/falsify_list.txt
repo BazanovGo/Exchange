@@ -1,0 +1,11 @@
+neighbour_params
+cost_double
+cost_triple
+slippage_shock
+execution_latency
+drop_best_trades
+start_date_shift
+subperiod_consistency
+bootstrap_resample
+price_perturbation
+roll_methodology

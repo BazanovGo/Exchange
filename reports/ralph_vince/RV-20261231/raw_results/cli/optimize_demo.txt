@@ -1,0 +1,3 @@
+
+[stderr]
+Проверьте параметры YAML — instruments, grid, cash, thresholds, permutations
