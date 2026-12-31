@@ -199,3 +199,47 @@ def fig_trades():
         z = q[(q.tf == tf) & (q.system == Z) & (q.win == "is")]; ax[0].plot(100 * z.q, z.u, color=c, label=tf)
     ax[0].axhline(0, color=INK, lw=.8); ax[0].set(ylim=(-1.5, 5), xlabel="сделки от худшей к лучшей, %", ylabel="результат, месячных волатильностей", title="Результаты отдельных сделок, до 2025"); ax[0].legend(); x = np.arange(3); r = t.xs(Z, level="system").xs("is", level="win").loc[["H1", "H4", "D1"]]; m = r.total.abs()
     ax[1].bar(x - .2, r.top5 / m, .36, color=B, label="5% лучших сделок"); ax[1].bar(x + .2, r.rest / m, .36, color=O, label="остальные 95%"); ax[1].axhline(0, color=INK, lw=.8); ax[1].set_xticks(x, ["H1", "H4", "D1"]); ax[1].set(title="Вклад в общий итог (итог = 1)"); ax[1].legend(); sup(fig, "Вся прибыль — в редких больших сделках"); return fig
+
+
+def deals():
+    d = rd("deals_ema20_80_H4.csv"); d["t0"], d["t1"] = pd.to_datetime(d.t0), pd.to_datetime(d.t1); return d
+
+
+def _signed(v, d=1):
+    return f"{v:+.{d}f}".replace("-", "−").replace(".", ",")
+
+
+def _lines(a, q):
+    a.fill_between(q.index, q.lo, q.hi, color=Y, alpha=.22, lw=0, label="мёртвая зона"); a.plot(q.index, q.c, color=INK, lw=.9, label="цена"); a.plot(q.index, q.f, color=B, lw=1.5, label="EMA 20"); a.plot(q.index, q.s, color=O, lw=1.5, label="EMA 80")
+
+
+def _deal(a, r, text=True, dy=0):
+    a.plot([r.t0, r.t1], [r.p0, r.p1], color=AF.G if r.net_pct > 0 else AF.RED, lw=2, ls="--", zorder=4); a.plot(r.t0, r.p0, "^" if r.side > 0 else "v", color=AF.G if r.net_pct > 0 else AF.RED, ms=10, mec="white", zorder=5); a.plot(r.t1, r.p1, "o", color=INK, ms=5, mec="white", zorder=5)
+
+
+def fig_anatomy():
+    """Лучшая сделка пары на лучшем рынке: с неё видно все шаги правила."""
+    d = deals(); q = rd("deals_lines.parquet"); q = q[q.role == "лучший"]; t = q.inst.iloc[0]; z = d[(d.inst == t) & (d.t0 >= "2025")]; r = z.loc[z.in_sigma.idxmax()]; w = q[r.t0 - pd.Timedelta(days=45):r.t1 + pd.Timedelta(days=20)]; fig, a = plt.subplots(figsize=(14, 5.6)); _lines(a, w); _deal(a, r); a.margins(x=.01); y0, y1 = a.get_ylim(); h = y1 - y0; a.set_ylim(y0 - .06 * h, y1 + .06 * h)
+    k = dict(arrowprops=dict(arrowstyle="-", color=MUT, lw=1), fontsize=10, color=INK, ha="center", bbox=dict(fc="white", ec="none", pad=1.5)); m = w.loc[:r.t0]; x = m.index[(m.f > m.lo) & (m.f < m.hi)]; up = r.side > 0; g = w[r.t0:r.t1]; mid = g.index[len(g) // 2]
+    if len(x):
+        a.annotate("1. EMA 20 внутри зоны:\nпозицию не меняем", (x[len(x) // 2], w.s[x[len(x) // 2]]), xytext=(x[len(x) // 2], w.s[x[len(x) // 2]] + (.2 if up else -.2) * h), **k)
+    a.annotate(f"2. EMA 20 вышла из зоны:\n{'Long' if up else 'Short'} по следующему открытию", (r.t0, r.p0), xytext=(r.t0 + pd.Timedelta(days=14), r.p0 + (.42 if up else -.42) * h), **k); a.annotate("3. Держим через откаты,\nбез тейк-профита", (mid, g.c[mid]), xytext=(mid, g.c[mid] + (-.27 if up else .27) * h), **k); a.annotate(f"4. EMA 20 вышла с другой стороны:\nпереворот, итог {_signed(r.net_pct)}%", (r.t1, r.p1), xytext=(r.t1 - pd.Timedelta(days=22), r.p1 + (-.25 if up else .25) * h), **k); a.set_ylabel("цена, склейка"); a.legend(loc="upper left", ncol=4); sup(fig, f"Правило на одной сделке: {t}, H4, EMA 20 / 80 (лучшая сделка пары за 2025–2026)"); return fig
+
+
+def fig_deals():
+    d = deals(); q = rd("deals_lines.parquet"); fig, ax = plt.subplots(2, 1, figsize=(14, 10.5))
+    for a, role in zip(ax, ("лучший", "худший")):
+        w = q[(q.role == role)]["2025":]; t = w.inst.iloc[0]; z = d[(d.inst == t) & (d.t1 >= "2025")]; _lines(a, w); a.margins(x=.01); lo, hi = a.get_ylim(); a.set_ylim(lo - .08 * (hi - lo), hi + .08 * (hi - lo)); h = a.get_ylim()[1] - a.get_ylim()[0]
+        for i, r in enumerate(z.itertuples()):
+            r = r if r.t0 >= w.index[0] else r._replace(t0=w.index[0], p0=float(w.c.iloc[0])); _deal(a, r); g = w[r.t0:r.t1]; top = i % 2 == 0; y = (g.c.max() + .035 * h) if top else (g.c.min() - .035 * h); a.text(r.t0 + (r.t1 - r.t0) / 2, y, f"{_signed(r.net_pct)}%", ha="center", va="bottom" if top else "top", fontsize=9, fontweight="bold", color=INK, bbox=dict(fc="white", ec="none", alpha=.8, pad=.8), zorder=6)
+        a.set_title(f"{t}, {role} рынок пары: сделок {len(z)}, прибыльных {(z.net_pct > 0).sum()}, сумма {_signed(z.net_pct.sum(), 0)}% от цены входа"); a.set_ylabel("цена, склейка")
+    for m, c, n in (("^", MUT, "вход в Long"), ("v", MUT, "вход в Short"), ("o", INK, "выход")):
+        ax[0].plot([], [], m, color=c, ms=8, label=n)
+    ax[0].plot([], [], "--", color=AF.G, label="сделка в плюсе"); ax[0].plot([], [], "--", color=AF.RED, label="сделка в минусе"); ax[0].legend(loc="upper left", ncol=3, fontsize=8.5); sup(fig, "Все сделки одной пары, EMA 20 / 80 на H4 с мёртвой зоной, 2025–2026 (результат после издержек)"); return fig
+
+
+def fig_system(start="2025-01"):
+    q = rd("system_daily.parquet"); I = list(dict.fromkeys(q.inst)); fig = plt.figure(figsize=(14, 12)); G = fig.add_gridspec(6, 2, height_ratios=(3, 1.5) * 3)
+    for i, t in enumerate(I):
+        z = q[q.inst == t][start:]; a = fig.add_subplot(G[2 * (i // 2), i % 2]); e = fig.add_subplot(G[2 * (i // 2) + 1, i % 2], sharex=a); a.pcolormesh(z.index, [0, 1], z.pos.to_numpy()[None, :-1], cmap=DIV, vmin=-1.3, vmax=1.3, transform=a.get_xaxis_transform(), alpha=.55, shading="flat", rasterized=True); a.plot(z.index, z.c, color=INK, lw=1.2); a.grid(False); a.tick_params(labelbottom=False); a.margins(x=0); a.set_ylim(z.c.min() * .96, z.c.max() * 1.04); s = 100 * z.net.cumsum(); a.set_title(f"{t}: {_signed(s.iloc[-1])}%"); e.fill_between(z.index, 0, z.pos, color=NUL, alpha=.6, lw=0, step="post"); e.set_ylim(-1.05, 1.05); e.set_yticks([-1, 0, 1], ["Short", "0", "Long"]); e.axhline(0, color=INK, lw=.7)
+    sup(fig, "Вся система, 2025–2026: фон и нижняя полоса — позиция (красный — Short, синий — Long); в заголовке — результат рынка"); return fig
